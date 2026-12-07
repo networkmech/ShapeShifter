@@ -1,0 +1,16 @@
+hardware:
+  tofino_address: "[switch_ip]:50052"
+  src:
+    src_mac: "[mac_addr_0]"
+    src_port: [port_num_0]
+  dst:
+    dst_mac: "[mac_addr_1]"
+    dst_port: [port_num_1]
+model:
+  tofino_address: "localhost:50052"
+  src:
+    interface: veth1
+    src_mac: "02:00:00:00:00:01"
+  dst:
+    interface: veth3
+    dst_mac: "02:00:00:00:00:02"
