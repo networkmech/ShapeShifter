@@ -5,7 +5,7 @@ Repository for the paper [ShapeShifter: Cross-Model Fast Reconfiguration For In-
 - [``dataset``](./dataset/) contains the dataset we used for our evaluations.
 - [``software``](./software/) contains code, scripts, and instructions for running ShapeShifter on the Tofino model.
 - [``hardware``](./hardware/) contains code, scripts and instructions for running ShapeShifter on actual Tofino 2 hardware.
-- [``notebooks``](./notebooks/) contains the Jupyter notebooks that we use for artifact evaluation and for quick result reproduction.
+- [``notebooks``](./notebooks/) contains the Jupyter notebooks and other necessary files that we use for artifact evaluation and for quick result reproduction.
 
 ## Contact
 If you are interested in our work, we welcome you to contact us via [yqx8es@virginia.edu](yqx8es@virginia.edu).
