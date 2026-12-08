@@ -2,10 +2,12 @@
 Repository for the paper [ShapeShifter: Cross-Model Fast Reconfiguration For In-network ML Classification](https://dl.acm.org/doi/abs/10.1145/3856975), published at CoNEXT 2026.
 
 ## Repository Structure
-- [``dataset``](./dataset/) contains the dataset we used for our evaluations.
+- [``datasets``](./datasets/) contains the dataset we used for our evaluations.
+- [``models``](./models/) contains pretrained ML models that can be used to verify the functionality of ShapeShifter.
 - [``software``](./software/) contains code, scripts, and instructions for running ShapeShifter on the Tofino model.
 - [``hardware``](./hardware/) contains code, scripts and instructions for running ShapeShifter on actual Tofino 2 hardware.
 - [``notebooks``](./notebooks/) contains the Jupyter notebooks and other necessary files that we use for artifact evaluation and for quick result reproduction.
+- [``utils``](./utils/) contains necessary files and Python scripts to execute the scripts and notebooks in this repository.
 
 ## Contact
 If you are interested in our work, we welcome you to contact us via [yqx8es@virginia.edu](yqx8es@virginia.edu).

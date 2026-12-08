@@ -1,5 +1,6 @@
 import argparse
 import csv
+import sys
 from contextlib import nullcontext
 from pathlib import Path
 
@@ -14,6 +15,10 @@ from sklearn.linear_model import LogisticRegression, Perceptron
 from sklearn.metrics import cohen_kappa_score, f1_score
 from sklearn.naive_bayes import CategoricalNB, GaussianNB
 from sklearn.svm import SVC
+
+SOFTWARE_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SOFTWARE_DIR.parent
+sys.path.insert(0, str(REPO_ROOT))
 
 from utils.generate_pcap import ml_feat_h, ml_result_h
 
@@ -52,17 +57,16 @@ if __name__ == "__main__":
     parser.add_argument("--save", action="store_true", help="Save captured packets to PCAP.")
     args = parser.parse_args()
 
-    software_dir = Path(__file__).resolve().parent
-    with (software_dir / "network.yaml").open(encoding="utf-8") as config_file:
+    with (REPO_ROOT / "utils" / "network.yaml").open(encoding="utf-8") as config_file:
         receiver = yaml.safe_load(config_file)["model"]["dst"]
     with PcapReader(str(args.pcap)) as packets:
         packet_count = sum(1 for _ in packets)
     if packet_count < 1:
         raise ValueError("The prepared PCAP contains no packets to capture.")
-    X_test = np.load(software_dir / "datasets" / args.dataset / "X_test.npy", mmap_mode="r")
+    X_test = np.load(REPO_ROOT / "datasets" / args.dataset / "X_test.npy", mmap_mode="r")
     if packet_count != len(X_test):
         raise ValueError("Prepared PCAP packet count must match the full test dataset.")
-    capture_dir = software_dir / "captures"
+    capture_dir = SOFTWARE_DIR / "captures"
     capture_dir.mkdir(parents=True, exist_ok=True)
     pcap_path = capture_dir / f"{args.pcap.stem}.pcap"
     csv_path = pcap_path.with_suffix(".csv")
@@ -83,14 +87,14 @@ if __name__ == "__main__":
     print(f"Decoded packets saved to {csv_path}")
     if captured_count != packet_count:
         raise RuntimeError(f"Captured {captured_count}/{packet_count} packets; cannot compare predictions.")
-    models_dir = software_dir / "models"
+    models_dir = REPO_ROOT / "models"
     model = joblib.load(models_dir / f"{args.model}.joblib")
     selector = joblib.load(models_dir / f"{args.model}_selector.joblib")
     label_encoder = joblib.load(models_dir / f"{args.model}_label_encoder.joblib")
     is_linear = isinstance(model, (SVC, LogisticRegression, Perceptron, GaussianNB, CategoricalNB, KMeans))
     Y_swt = [row[int(is_linear)] for row in predictions]
     Y = label_encoder.transform(np.load(
-        software_dir / "datasets" / args.dataset / "Y_test.npy", allow_pickle=True,
+        REPO_ROOT / "datasets" / args.dataset / "Y_test.npy", allow_pickle=True,
     ).reshape(-1))
     Y_serv = model.predict(selector.transform(X_test))
     if isinstance(model, IsolationForest):

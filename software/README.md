@@ -20,6 +20,7 @@ git submodule update --init --recursive
 
 ### Clone ShapeShifter
 ```
+cd ~
 git clone https://github.com/networkmech/ShapeShifter.git
 ```
 
@@ -32,6 +33,7 @@ cp ~/ShapeShifter/software/tofino2_ss.yaml ~/open-p4studio/p4studio/profiles/tof
 ### Install the SDE
 In the ```open-p4studio``` directory, run
 ```
+cd ~/open-p4studio
 ./p4studio/p4studio profile apply ./p4studio/profiles/tofino2_ss.yaml
 ```
 This command will check system compatibility and install necessary dependencies for the SDE. The installation will take about 60 minutes.
@@ -45,13 +47,13 @@ source ~/setup-open-p4studio.bash
 ## Deploy and Run ShapeShifter
 ### Install Dependencies
 ```
-python3 -m pip install scapy joblib numpy xgboost scikit-learn==1.7.1
+sudo python3 -m pip install scapy joblib numpy xgboost pyyaml scikit-learn==1.7.1
 ```
 
 ### Compile the Data Plane Program
 Open a new terminal, ```terminal1```, and compile ShapeShifter's data plane program. We use the SRAM version as an example.
 ```
-% Execute the following commands in terminal1
+# Execute the following commands in terminal1
 cd ~/open-p4studio/
 source ~/setup-open-p4studio.bash
 
@@ -63,7 +65,7 @@ cmake $SDE/p4studio                                         \
      -DCMAKE_MODULE_PATH="$SDE/cmake"                       \
      -DCMAKE_INSTALL_PREFIX="$SDE_INSTALL"                  \
      -DP4C=$SDE_INSTALL/bin/p4c                             \
-     -DP4_PATH="$HOME/ShapeShifter/p4/tofino_model/sram/ss.p4"   \
+     -DP4_PATH="$HOME/ShapeShifter/software/p4/sram/ss.p4"  \
      -DP4_NAME=ss                                           \
      -DP4_LANG=p4_16                                        \
      -DTOFINO=OFF -DTOFINO2=ON

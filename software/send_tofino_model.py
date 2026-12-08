@@ -10,8 +10,8 @@ if __name__ == "__main__":
     parser.add_argument("--pcap", type=Path, required=True, help="Saved PCAP to send (relative to the working directory).")
     args = parser.parse_args()
 
-    software_dir = Path(__file__).resolve().parent
-    with (software_dir / "network.yaml").open(encoding="utf-8") as config_file:
+    repo_root = Path(__file__).resolve().parents[1]
+    with (repo_root / "utils" / "network.yaml").open(encoding="utf-8") as config_file:
         config = yaml.safe_load(config_file)
     interface = config["model"]["src"]["interface"]
     packets = rdpcap(str(args.pcap))
@@ -22,4 +22,3 @@ if __name__ == "__main__":
     print(f"Sending {packet_count} packets on {interface}...", flush=True)
     sendp(packets, iface=interface, count=1, verbose=False)
     print(f"Sent {packet_count}/{packet_count} packets", flush=True)
-

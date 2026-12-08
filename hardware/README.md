@@ -22,7 +22,7 @@ Execute ShapeShifter
 ## Configure Network Environment
 The P4 code in the repository uses table routing. To tailor ShapeShifter to your network setup, we recommend two ways:
 - Modify ``ingress.p4`` to use your preferred routing logic.
-- Modify ``network.yaml`` to reflect your own network setup. The `ss_prepare.py` script uses this file to generate table entries for packet forwarding.
+- Modify [``network.yaml``](../utils/network.yaml) to reflect your own network setup. The `ss_prepare.py` script uses this file to generate table entries for packet forwarding.
 
 Note that the scripts assume a simple ``sender -> tofino2 -> receiver`` network topology. For other topologies, use your own Python scripts.
 

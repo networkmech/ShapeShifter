@@ -1,4 +1,5 @@
 import argparse
+import sys
 from pathlib import Path
 
 import joblib
@@ -12,6 +13,9 @@ from sklearn.linear_model import LogisticRegression, Perceptron
 from sklearn.metrics import cohen_kappa_score, f1_score
 from sklearn.naive_bayes import CategoricalNB, GaussianNB
 from sklearn.svm import SVC
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT))
 
 from utils.generate_pcap import ml_feat_h, ml_result_h
 
@@ -43,8 +47,8 @@ if __name__ == "__main__":
     parser.add_argument("--dataset", required=True, help="Full test dataset in capture order.")
     args = parser.parse_args()
 
-    root = Path(__file__).resolve().parent
-    with (root / "network.yaml").open(encoding="utf-8") as stream:
+    root = REPO_ROOT
+    with (root / "utils" / "network.yaml").open(encoding="utf-8") as stream:
         dst_mac = yaml.safe_load(stream)["hardware"]["dst"]["dst_mac"]
     predictions = parse_packets(args.pcap, dst_mac)
     models_dir = root / "models"

@@ -1,17 +1,19 @@
 import argparse
+import sys
 from pathlib import Path
 
 import joblib
 import numpy as np
 import yaml
 
+ROOT = Path(__file__).resolve().parent
+REPO_ROOT = ROOT.parent
+sys.path.insert(0, str(REPO_ROOT))
+
 from utils.generate_forwarding_rule import forwarding_rule_generation
 from utils.generate_pcap import generate_pcap
 from utils.model_conversion import TableEntry, convert_model, get_bfrt_prefix
 from utils.model_installation import install_model
-
-
-ROOT = Path(__file__).resolve().parent
 
 
 def parse_args():
@@ -24,7 +26,7 @@ def parse_args():
 
 
 def load_config(target):
-    with (ROOT / "network.yaml").open(encoding="utf-8") as config_file:
+    with (REPO_ROOT / "utils" / "network.yaml").open(encoding="utf-8") as config_file:
         network = yaml.safe_load(config_file)[target]
     sender = {"mac": network["src"]["src_mac"]}
     receiver = {"mac": network["dst"]["dst_mac"]}
@@ -35,7 +37,7 @@ def load_config(target):
 
 
 def load_model(model_name):
-    models_dir = ROOT / "models"
+    models_dir = REPO_ROOT / "models"
     model = joblib.load(models_dir / f"{model_name}.joblib")
     label_encoder = joblib.load(models_dir / f"{model_name}_label_encoder.joblib")
     selector = joblib.load(models_dir / f"{model_name}_selector.joblib")
@@ -43,7 +45,7 @@ def load_model(model_name):
 
 
 def load_dataset(dataset_name):
-    return np.load(ROOT / "datasets" / dataset_name / "X_test.npy")
+    return np.load(REPO_ROOT / "datasets" / dataset_name / "X_test.npy")
 
 
 def prepare(model, config, tcam, *, target, selector, label_encoder, model_name, X_test):

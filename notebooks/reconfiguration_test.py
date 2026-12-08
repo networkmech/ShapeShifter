@@ -281,7 +281,7 @@ def measure_pair(session, source, destination, args, clear_calls):
 def hardware_address():
     import yaml
 
-    with (GITHUB_ROOT / "network.yaml").open(encoding="utf-8") as stream:
+    with (GITHUB_ROOT / "utils" / "network.yaml").open(encoding="utf-8") as stream:
         address = yaml.safe_load(stream)["hardware"]["tofino_address"]
     if not isinstance(address, str) or not address.strip():
         raise ValueError("network.yaml must provide hardware.tofino_address")
@@ -375,7 +375,7 @@ def parse_args(argv=None):
     parser.add_argument("--iterations", type=int, default=50, help="measured iterations per direction (default: 50)")
     parser.add_argument("--pause", type=float, default=0.5, help="seconds between transitions (default: 0.5)")
     parser.add_argument("--batch-size", type=int, default=BATCH_SIZE, help="maximum entries per BFRT call (default: 256)")
-    parser.add_argument("--grpc-addr", help="BFRT address; defaults to ../network.yaml hardware.tofino_address")
+    parser.add_argument("--grpc-addr", help="BFRT address; defaults to ../utils/network.yaml hardware.tofino_address")
     parser.add_argument("--p4-name", help="loaded program name; defaults to ss or ss_range")
     parser.add_argument("--input-csv", type=Path, help="experiment matrix, relative to reconfiguration; defaults to the selected CSV or existing output")
     parser.add_argument("--output-csv", type=Path, help="result matrix, relative to reconfiguration; defaults to the selected CSV there")
